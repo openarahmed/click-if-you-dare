@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, ChangeEvent } from "react";
-// Facebook এবং Linkedin আইকন ইমপোর্ট করা হলো
 import {
   Copy,
   Edit2,
@@ -14,6 +13,9 @@ import {
 import ClownIcon from "./compo/ClownIcon";
 
 export default function CreatorPage() {
+  // ✅ তোমার ডিপ্লয় করা ওয়েবসাইটের লিংক এখানে ফিক্সড করে দেওয়া হলো
+  const MY_WEBSITE_URL = "https://dareforyou.netlify.app";
+
   const [question, setQuestion] = useState<string>("তুই কি ছাগল?");
   const [btnYes, setBtnYes] = useState<string>("হ্যাঁ");
   const [btnNo, setBtnNo] = useState<string>("না");
@@ -31,7 +33,13 @@ export default function CreatorPage() {
       n: btnNo,
       r: responseMsg,
     });
-    const link = `${window.location.origin}/play?${params.toString()}`;
+
+    // এখন সবসময় তোমার লাইভ সাইটের লিংক জেনারেট হবে
+    const baseUrl =
+      MY_WEBSITE_URL ||
+      (typeof window !== "undefined" ? window.location.origin : "");
+
+    const link = `${baseUrl}/play?${params.toString()}`;
     setGeneratedLink(link);
   };
 
@@ -63,7 +71,7 @@ export default function CreatorPage() {
         <div className="fixed top-6 left-1/2 transform -translate-x-1/2 bg-[#F7E8EC] text-[#1A0B12] px-6 py-3 rounded-lg shadow-2xl flex items-center gap-3 z-50 animate-in fade-in slide-in-from-top-4 duration-300 w-max border border-[#732C3F]">
           <CheckCircle className="text-[#732C3F]" size={20} />
           <span className="font-bold tracking-wide text-sm md:text-base">
-            লিঙ্ক কপি হয়েছে! বন্ধুকে পাঠিয়ে দাও! 😎
+            লিঙ্ক কপি হয়েছে! বন্ধুকে পাঠিয়ে দে! 😎
           </span>
           <button
             onClick={() => setShowToast(false)}
@@ -74,7 +82,7 @@ export default function CreatorPage() {
         </div>
       )}
 
-      {/* Header Section */}
+      {/* Header */}
       <div className="flex items-center gap-3 mb-10">
         <h1 className="text-3xl md:text-4xl font-bold text-[#F7E8EC] tracking-tight text-center">
           প্র্যাঙ্ক বানাও
@@ -207,7 +215,7 @@ export default function CreatorPage() {
         )}
       </div>
 
-      {/* DEVELOPER CREDITS FOOTER */}
+      {/* Developer Credits Footer */}
       <footer className="mt-4 text-center text-[#C57C8A] text-sm animate-in fade-in slide-in-from-bottom-4 duration-700 delay-200">
         <p className="mb-3 opacity-80 tracking-wide">
           Developed by{" "}

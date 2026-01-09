@@ -1,8 +1,16 @@
 "use client";
 
 import { useState, ChangeEvent } from "react";
-// ArrowDown আইকন আনা হলো নির্দেশনার জন্য
-import { Copy, Edit2, CheckCircle, X, ArrowDown } from "lucide-react";
+// Facebook এবং Linkedin আইকন ইমপোর্ট করা হলো
+import {
+  Copy,
+  Edit2,
+  CheckCircle,
+  X,
+  ArrowDown,
+  Facebook,
+  Linkedin,
+} from "lucide-react";
 import ClownIcon from "./compo/ClownIcon";
 
 export default function CreatorPage() {
@@ -34,7 +42,6 @@ export default function CreatorPage() {
     setTimeout(() => setShowToast(false), 3000);
   };
 
-  // বাটন ক্লিকের লজিক: লিঙ্ক না থাকলে জেনারেট করবে, থাকলে কপি করবে
   const handleMainButton = () => {
     if (generatedLink) {
       copyToClipboard();
@@ -56,7 +63,7 @@ export default function CreatorPage() {
         <div className="fixed top-6 left-1/2 transform -translate-x-1/2 bg-[#F7E8EC] text-[#1A0B12] px-6 py-3 rounded-lg shadow-2xl flex items-center gap-3 z-50 animate-in fade-in slide-in-from-top-4 duration-300 w-max border border-[#732C3F]">
           <CheckCircle className="text-[#732C3F]" size={20} />
           <span className="font-bold tracking-wide text-sm md:text-base">
-            লিঙ্ক কপি হয়েছে! বন্ধুকে পাঠিয়ে দাও!😎
+            লিঙ্ক কপি হয়েছে! বন্ধুকে পাঠিয়ে দাও! 😎
           </span>
           <button
             onClick={() => setShowToast(false)}
@@ -67,6 +74,7 @@ export default function CreatorPage() {
         </div>
       )}
 
+      {/* Header Section */}
       <div className="flex items-center gap-3 mb-10">
         <h1 className="text-3xl md:text-4xl font-bold text-[#F7E8EC] tracking-tight text-center">
           প্র্যাঙ্ক বানাও
@@ -76,8 +84,9 @@ export default function CreatorPage() {
         </div>
       </div>
 
-      <div className="space-y-6 w-full max-w-lg bg-[#1A0B12] border border-[#732C3F]/40 p-8 rounded-2xl shadow-2xl">
-        {/* ফর্ম ইনপুটস */}
+      {/* Main Card */}
+      <div className="space-y-6 w-full max-w-lg bg-[#1A0B12] border border-[#732C3F]/40 p-8 rounded-2xl shadow-2xl mb-8">
+        {/* Form Inputs */}
         <div>
           <label className="text-xs uppercase tracking-widest text-[#C57C8A] font-bold mb-2 block">
             তোমার প্রশ্ন
@@ -162,7 +171,7 @@ export default function CreatorPage() {
           />
         </div>
 
-        {/* মেইন বাটন */}
+        {/* Action Button */}
         <button
           onClick={handleMainButton}
           className={`w-full p-4 rounded-lg font-bold text-lg mt-2 transition shadow-lg tracking-wide transform hover:scale-[1.01] border border-[#F7E8EC]/10 flex items-center justify-center gap-2 ${
@@ -181,7 +190,7 @@ export default function CreatorPage() {
           )}
         </button>
 
-        {/* লিঙ্ক রেজাল্ট */}
+        {/* Generated Link Box */}
         {generatedLink && (
           <div className="mt-2 p-4 bg-[#0d0509] rounded-lg border border-[#732C3F]/30 flex items-center justify-between group animate-in fade-in slide-in-from-top-2">
             <span className="truncate text-[#C57C8A] text-sm w-full mr-4 font-mono">
@@ -197,6 +206,35 @@ export default function CreatorPage() {
           </div>
         )}
       </div>
+
+      {/* DEVELOPER CREDITS FOOTER */}
+      <footer className="mt-4 text-center text-[#C57C8A] text-sm animate-in fade-in slide-in-from-bottom-4 duration-700 delay-200">
+        <p className="mb-3 opacity-80 tracking-wide">
+          Developed by{" "}
+          <span className="font-bold text-[#F7E8EC]">Shakil Ahmed</span>
+        </p>
+        <div className="flex justify-center gap-6 items-center">
+          <a
+            href="https://www.facebook.com/communicate.shakil"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-[#F7E8EC] hover:scale-110 transition-all duration-300"
+            title="Facebook"
+          >
+            <Facebook size={24} strokeWidth={1.5} />
+          </a>
+          <div className="w-[1px] h-4 bg-[#732C3F]/50"></div>
+          <a
+            href="https://www.linkedin.com/in/devshakil/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-[#F7E8EC] hover:scale-110 transition-all duration-300"
+            title="LinkedIn"
+          >
+            <Linkedin size={24} strokeWidth={1.5} />
+          </a>
+        </div>
+      </footer>
     </div>
   );
 }

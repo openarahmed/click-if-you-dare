@@ -1,65 +1,202 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import { useState, ChangeEvent } from "react";
+// ArrowDown আইকন আনা হলো নির্দেশনার জন্য
+import { Copy, Edit2, CheckCircle, X, ArrowDown } from "lucide-react";
+import ClownIcon from "./compo/ClownIcon";
+
+export default function CreatorPage() {
+  const [question, setQuestion] = useState<string>("তুই কি ছাগল?");
+  const [btnYes, setBtnYes] = useState<string>("হ্যাঁ");
+  const [btnNo, setBtnNo] = useState<string>("না");
+  const [responseMsg, setResponseMsg] = useState<string>(
+    "আমি জানতাম তুই ছাগল! 🤣"
+  );
+
+  const [generatedLink, setGeneratedLink] = useState<string>("");
+  const [showToast, setShowToast] = useState<boolean>(false);
+
+  const handleGenerate = () => {
+    const params = new URLSearchParams({
+      q: question,
+      y: btnYes,
+      n: btnNo,
+      r: responseMsg,
+    });
+    const link = `${window.location.origin}/play?${params.toString()}`;
+    setGeneratedLink(link);
+  };
+
+  const copyToClipboard = () => {
+    if (!generatedLink) return;
+    navigator.clipboard.writeText(generatedLink);
+    setShowToast(true);
+    setTimeout(() => setShowToast(false), 3000);
+  };
+
+  // বাটন ক্লিকের লজিক: লিঙ্ক না থাকলে জেনারেট করবে, থাকলে কপি করবে
+  const handleMainButton = () => {
+    if (generatedLink) {
+      copyToClipboard();
+    } else {
+      handleGenerate();
+    }
+  };
+
+  const handleChange = (
+    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+    setter: (value: string) => void
+  ) => {
+    setter(e.target.value);
+  };
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <div className="min-h-screen bg-[#1A0B12] text-[#F7E8EC] flex flex-col items-center justify-center p-6 font-sans relative">
+      {showToast && (
+        <div className="fixed top-6 left-1/2 transform -translate-x-1/2 bg-[#F7E8EC] text-[#1A0B12] px-6 py-3 rounded-lg shadow-2xl flex items-center gap-3 z-50 animate-in fade-in slide-in-from-top-4 duration-300 w-max border border-[#732C3F]">
+          <CheckCircle className="text-[#732C3F]" size={20} />
+          <span className="font-bold tracking-wide text-sm md:text-base">
+            লিঙ্ক কপি হয়েছে! বন্ধুকে পাঠিয়ে দাও!😎
+          </span>
+          <button
+            onClick={() => setShowToast(false)}
+            className="ml-2 opacity-70 hover:opacity-100"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <X size={16} />
+          </button>
         </div>
-      </main>
+      )}
+
+      <div className="flex items-center gap-3 mb-10">
+        <h1 className="text-3xl md:text-4xl font-bold text-[#F7E8EC] tracking-tight text-center">
+          প্র্যাঙ্ক বানাও
+        </h1>
+        <div className="bg-[#732C3F] p-2 rounded-full rotate-12 shadow-lg">
+          <ClownIcon size={32} />
+        </div>
+      </div>
+
+      <div className="space-y-6 w-full max-w-lg bg-[#1A0B12] border border-[#732C3F]/40 p-8 rounded-2xl shadow-2xl">
+        {/* ফর্ম ইনপুটস */}
+        <div>
+          <label className="text-xs uppercase tracking-widest text-[#C57C8A] font-bold mb-2 block">
+            তোমার প্রশ্ন
+          </label>
+          <input
+            type="text"
+            value={question}
+            onChange={(e) => handleChange(e, setQuestion)}
+            disabled={!!generatedLink}
+            className={`w-full p-4 bg-[#25101a] border rounded-lg text-[#F7E8EC] focus:outline-none transition placeholder-gray-500 ${
+              generatedLink
+                ? "border-gray-700 opacity-50 cursor-not-allowed"
+                : "border-[#732C3F]/50 focus:border-[#C57C8A]"
+            }`}
+            placeholder="প্রশ্ন লিখুন..."
+          />
+        </div>
+
+        <div className="flex gap-4">
+          <div className="flex-1">
+            <label className="text-xs uppercase tracking-widest text-[#C57C8A] font-bold mb-2 block">
+              সঠিক বাটন
+            </label>
+            <div className="relative">
+              <input
+                value={btnYes}
+                onChange={(e) => handleChange(e, setBtnYes)}
+                disabled={!!generatedLink}
+                className={`w-full p-3 bg-[#25101a] border rounded-lg text-[#F7E8EC] focus:outline-none ${
+                  generatedLink
+                    ? "border-gray-700 opacity-50 cursor-not-allowed"
+                    : "border-[#732C3F]/50 focus:border-[#C57C8A]"
+                }`}
+              />
+              {!generatedLink && (
+                <Edit2
+                  size={14}
+                  className="absolute right-3 top-4 text-[#732C3F]"
+                />
+              )}
+            </div>
+          </div>
+          <div className="flex-1">
+            <label className="text-xs uppercase tracking-widest text-[#C57C8A] font-bold mb-2 block">
+              মিথ্যে বাটন
+            </label>
+            <div className="relative">
+              <input
+                value={btnNo}
+                onChange={(e) => handleChange(e, setBtnNo)}
+                disabled={!!generatedLink}
+                className={`w-full p-3 bg-[#25101a] border rounded-lg text-[#F7E8EC] focus:outline-none ${
+                  generatedLink
+                    ? "border-gray-700 opacity-50 cursor-not-allowed"
+                    : "border-[#732C3F]/50 focus:border-[#C57C8A]"
+                }`}
+              />
+              {!generatedLink && (
+                <Edit2
+                  size={14}
+                  className="absolute right-3 top-4 text-[#732C3F]"
+                />
+              )}
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label className="text-xs uppercase tracking-widest text-[#C57C8A] font-bold mb-2 block">
+            সিক্রেট উত্তর
+          </label>
+          <textarea
+            value={responseMsg}
+            onChange={(e) => handleChange(e, setResponseMsg)}
+            disabled={!!generatedLink}
+            className={`w-full p-4 bg-[#25101a] border rounded-lg text-[#F7E8EC] focus:outline-none h-24 resize-none ${
+              generatedLink
+                ? "border-gray-700 opacity-50 cursor-not-allowed"
+                : "border-[#732C3F]/50 focus:border-[#C57C8A]"
+            }`}
+            placeholder="উত্তর লিখুন..."
+          />
+        </div>
+
+        {/* মেইন বাটন */}
+        <button
+          onClick={handleMainButton}
+          className={`w-full p-4 rounded-lg font-bold text-lg mt-2 transition shadow-lg tracking-wide transform hover:scale-[1.01] border border-[#F7E8EC]/10 flex items-center justify-center gap-2 ${
+            generatedLink
+              ? "bg-[#25101a] text-[#C57C8A] border-[#C57C8A]"
+              : "bg-[#732C3F] text-[#F7E8EC] hover:bg-[#963a52]"
+          }`}
+        >
+          {generatedLink ? (
+            <>
+              নিচের লিঙ্কটি কপি করেন
+              <ArrowDown size={20} className="animate-bounce" />
+            </>
+          ) : (
+            <>লিঙ্ক তৈরি করো 🔗</>
+          )}
+        </button>
+
+        {/* লিঙ্ক রেজাল্ট */}
+        {generatedLink && (
+          <div className="mt-2 p-4 bg-[#0d0509] rounded-lg border border-[#732C3F]/30 flex items-center justify-between group animate-in fade-in slide-in-from-top-2">
+            <span className="truncate text-[#C57C8A] text-sm w-full mr-4 font-mono">
+              {generatedLink}
+            </span>
+            <button
+              onClick={copyToClipboard}
+              className="bg-[#732C3F] text-[#F7E8EC] p-2 rounded hover:bg-[#C57C8A] transition"
+              title="কপি করুন"
+            >
+              <Copy size={18} />
+            </button>
+          </div>
+        )}
+      </div>
     </div>
   );
 }
